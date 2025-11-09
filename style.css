@@ -1,0 +1,452 @@
+:root {
+  --bg-color: #f4f4f6;       /* رمادي هادئ قريب من الأبيض */
+  --card-color: #ffffff;
+  --text-color: #231f20;     /* درجة قريبة من الأسود في الشعار */
+  --muted-text: #555555;
+  --accent-red: #ed2026;     /* الأحمر من الشعار */
+  --accent-black: #231f20;   /* الأسود من الشعار */
+  --border-color: #e0e0e0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.7;
+  scroll-behavior: smooth;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* الحاوية العامة */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* الهيدر */
+header {
+  background-color: var(--card-color);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0 1.1rem; /* مساحة صغيرة للخطين */
+  gap: 1rem;
+}
+
+/* الشعار */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.logo-icon {
+  height: 78px;        /* ارتفاع الشعار */
+  width: auto;         /* يحافظ على النسبة */
+  object-fit: contain;
+}
+
+.logo-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--accent-red);
+  white-space: nowrap;
+}
+
+.logo-sub {
+  font-size: 0.78rem;
+  color: var(--accent-black);
+  white-space: nowrap;
+}
+
+/* النافبار + الخطين */
+nav {
+  flex: 1;                    /* ياخذ المساحة من بعد الشعار لليسار */
+  position: relative;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+/* الخط الأحمر (أعلى) */
+nav::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  bottom: -4px;               /* قريب من آخر الهيدر */
+  height: 2px;
+  background-color: var(--accent-red);
+}
+
+/* الخط الأسود (أسفل وأعرض قليلاً) */
+nav::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  bottom: -10px;
+  height: 4px;                /* أعرض من الأحمر */
+  background-color: var(--accent-black);
+}
+
+nav a {
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  color: var(--accent-black);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+nav a:hover {
+  background-color: rgba(237, 32, 38, 0.08);
+  color: var(--accent-red);
+}
+
+@media (max-width: 768px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav {
+    width: 100%;
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  nav::before,
+  nav::after {
+    right: 0;
+    left: 0;
+  }
+}
+
+/* البطل (الهيرو) */
+.hero {
+  padding: 3.5rem 0 3rem;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent-black);
+  margin-bottom: 0.75rem;
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: var(--muted-text);
+  margin-bottom: 1.5rem;
+}
+
+.hero-text {
+  font-size: 0.98rem;
+  color: var(--text-color);
+  margin-bottom: 1.8rem;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.btn-primary-link {
+  display: inline-block;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-red), #ff5056);
+  color: #ffffff;
+  padding: 0.6rem 1.5rem;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(237, 32, 38, 0.24);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(237, 32, 38, 0.3);
+  opacity: 0.96;
+}
+
+.hero-secondary-text {
+  font-size: 0.85rem;
+  color: var(--muted-text);
+}
+
+.hero-media {
+  background-color: var(--card-color);
+  border-radius: 1rem;
+  border: 1px solid var(--border-color);
+  padding: 0.75rem;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.06);
+}
+
+.hero-media img {
+  border-radius: 0.75rem;
+}
+
+.hero-caption {
+  font-size: 0.78rem;
+  color: var(--muted-text);
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* الأقسام العامة */
+section {
+  padding: 2.5rem 0;
+}
+
+section:nth-of-type(even) {
+  background-color: #f0f0f3;
+}
+
+.section-card {
+  background-color: var(--card-color);
+  border-radius: 1rem;
+  border: 1px solid var(--border-color);
+  padding: 1.75rem 1.5rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.section-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent-black);
+  border-right: 4px solid var(--accent-red);
+  padding-right: 0.6rem;
+}
+
+.section-kicker {
+  font-size: 0.8rem;
+  color: var(--muted-text);
+}
+
+.section-body {
+  font-size: 0.98rem;
+  color: var(--text-color);
+}
+
+.two-column {
+  display: grid;
+  grid-template-columns: minmax(0, 2.3fr) minmax(0, 2fr);
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .two-column {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* القوائم */
+ul.bullet-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+}
+
+ul.bullet-list li {
+  position: relative;
+  padding-right: 1.3rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+  color: var(--text-color);
+}
+
+ul.bullet-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.65rem;
+  right: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffffff, var(--accent-red));
+  box-shadow: 0 0 0 2px rgba(237, 32, 38, 0.18);
+  transform: translateY(-50%);
+}
+
+/* الصور داخل الأقسام */
+.section-image-wrapper {
+  border-radius: 0.9rem;
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  background-color: #e4e4e8;
+}
+
+.section-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.section-image-caption {
+  font-size: 0.78rem;
+  color: var(--muted-text);
+  padding: 0.5rem 0.75rem;
+  background-color: rgba(255, 255, 255, 0.7);
+}
+
+/* الموقع */
+.location-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 2.2fr);
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .location-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.location-box {
+  background-color: #fafafa;
+  border-radius: 0.9rem;
+  padding: 1rem;
+  border: 1px dashed var(--border-color);
+  font-size: 0.95rem;
+}
+
+.location-label {
+  font-size: 0.82rem;
+  color: var(--muted-text);
+  margin-bottom: 0.25rem;
+}
+
+.location-value {
+  font-weight: 600;
+  color: var(--accent-black);
+}
+
+/* تواصل معنا */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 2.4fr);
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.contact-list li {
+  margin-bottom: 0.6rem;
+}
+
+.contact-label {
+  font-size: 0.82rem;
+  color: var(--muted-text);
+  display: block;
+}
+
+.contact-value {
+  font-weight: 600;
+  color: var(--accent-black);
+  direction: ltr;
+  unicode-bidi: embed;
+}
+
+.contact-note {
+  font-size: 0.9rem;
+  color: var(--muted-text);
+  margin-top: 0.7rem;
+}
+
+/* الفوتر */
+footer {
+  padding: 1.5rem 0 2rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted-text);
+}
+
+footer span {
+  color: var(--accent-red);
+  font-weight: 600;
+}
